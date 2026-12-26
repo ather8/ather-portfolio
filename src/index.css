@@ -64,7 +64,7 @@
 :root { --page-zoom: 1; }
 @media (min-width: 1280px) { :root { --page-zoom: 1.1; } }
 @media (min-width: 1536px) { :root { --page-zoom: 1.25; } }
-@media (min-width: 1800px) { :root { --page-zoom: 1.4; } }
+
 @media (min-width: 2400px) { :root { --page-zoom: 1.7; } }
 html { zoom: var(--page-zoom); }
 

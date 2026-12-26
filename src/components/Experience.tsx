@@ -35,7 +35,7 @@ const ROLES: Role[] = [
     location: "Cairo, Egypt",
     range: "Dec 2025 — Present",
     summary:
-      "Full-time study and building after military service: 19 certifications and three deployed full-stack AI projects.",
+      "Full-time study and building after military service: 19 certifications and three full-stack AI projects.",
     points: [
       "Machine Learning and Deep Learning coursework from Stanford, DeepLearning.AI, IBM and Meta.",
       "Shipped PizzaStore, Clinic System and FraudWatch AI end to end, from data and model training to containerized deployment.",

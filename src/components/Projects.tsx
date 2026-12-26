@@ -67,9 +67,9 @@ const PROJECTS: Project[] = [
     action:
       "Built a FastAPI + PostgreSQL backend with JWT auth and role-based access (Admin/Manager/Cashier), atomic bulk checkout, and weekly automatic model retraining via APScheduler. Trained an XGBoost forecasting model on 48,000 real orders (MAE 1.74 units after hyperparameter tuning) for 7-day recursive forecasting. Integrated Gemini for natural-language queries, constrained to pre-written SQL templates running against a read-only database user as a security layer.",
     result:
-      "A deployed system where a manager can ask a plain-English question and get a safe, real answer, plus a working forecasting model that retrains itself weekly — live at pizza-store-frontend-iota.vercel.app.",
+      "A deployed system where a manager can ask a plain-English question and get a safe, real answer, plus a working forecasting model that retrains itself weekly — live at pizza-store-frontend-ruby.vercel.app.",
     tags: ["React", "FastAPI", "XGBoost", "Gemini API"],
-    demoUrl: "https://pizza-store-frontend-iota.vercel.app",
+    demoUrl: "https://pizza-store-frontend-ruby.vercel.app",
     codeUrl: "https://github.com/ather8/Full-Stack-Pizza-Store",
   },
   {
@@ -93,7 +93,6 @@ const PROJECTS: Project[] = [
     result:
       "A system tuned to ~75% recall / ~85% precision at a 0.97 decision threshold on held-out data — a deliberate trade-off to catch more real fraud at the cost of more cases for analysts to review.",
     tags: ["React", "FastAPI", "XGBoost", "ONNX"],
-    demoUrl: "https://fraudwatchai.up.railway.app/",
     codeUrl: "https://github.com/ather8/Fraud_Detection_System",
   },
   {
@@ -113,11 +112,10 @@ const PROJECTS: Project[] = [
       "Clinics need to manage patients, appointments, and billing across different staff roles, while giving patients a simple self-service way to book and track care from their phone.",
     task: "Rebuild an earlier prototype into a proper mobile-first PWA that serves five distinct roles with the right access boundaries, plus AI tooling to speed up clinical work.",
     action:
-      "Built a Django REST Framework + PostgreSQL backend with RBAC across 5 roles (admin, doctor, nurse, receptionist, patient), automatic double-booking prevention, and a billing workflow. Added an AI triage chat, Gemini-powered medical report summarization, and OCR document extraction. Shipped as an installable, offline-capable PWA and wrapped natively for Android via Capacitor, with the Django backend and React frontend deployed as separate Docker services on Railway.",
+      "Built a Django REST Framework + PostgreSQL backend with RBAC across 5 roles (admin, doctor, nurse, receptionist, patient), automatic double-booking prevention, and a billing workflow. Added an AI triage chat, Gemini-powered medical report summarization, and OCR document extraction. Shipped as an installable, offline-capable PWA and wrapped natively for Android via Capacitor, with the Django backend and React frontend packaged as separate Docker services.",
     result:
-      "A deployed, installable mobile-first system live at clinic-system.up.railway.app, covering patient booking, staff workflows, billing, and AI-assisted triage.",
+      "An installable mobile-first system covering patient booking, staff workflows, billing, and AI-assisted triage.",
     tags: ["Django", "React", "PostgreSQL", "PWA", "Gemini"],
-    demoUrl: "https://clinic-system.up.railway.app/",
     codeUrl: "https://github.com/ather8/clinic-system",
   }
 ];

@@ -300,6 +300,9 @@ export default function Certificates() {
             </button>
           ))}
         </div>
+        <p className="text-sm text-ink-dim mt-4">
+          Some certificates are issued as Ather Nagy.
+        </p>
         <button
           onClick={() => setShowAll(!showAll)}
           aria-expanded={showAll}
