@@ -51,17 +51,23 @@ function ThemeToggle() {
   );
 }
 
-function PulseMark() {
+function BrandMark() {
   return (
-    <div className="w-8 h-8 border border-line/30 flex items-center justify-center shrink-0">
-      <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+    <div className="w-8 h-8 rounded-[3px] bg-[#0068D6] flex items-center justify-center shrink-0">
+      <svg width="23" height="23" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
-          d="M0 5 H5 L7 1 L10 9 L12 5 H18"
-          stroke="currentColor"
-          className="text-accent"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M4.5 35 12.5 13 20.5 35M8 27.5h9"
+          stroke="#F1F0E9"
+          strokeWidth="4.2"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+        />
+        <path
+          d="M41 16.5C39.3 14.2 37.2 13 34.7 13c-3.5 0-5.9 2.100-5.900 5.100 0 3.400 2.800 4.600 6.200 5.600 4.200 1.200 6.500 2.700 6.500 6.000C41.500 33.100 38.700 35 35 35c-2.800 0-5.200-1.100-7-3.100"
+          stroke="#F1F0E9"
+          strokeWidth="4.2"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
         />
       </svg>
     </div>
@@ -75,9 +81,9 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-line/15 bg-bg/85 backdrop-blur">
       <div className="container-sheet flex items-center justify-between h-16">
         <a href="#top" className="flex items-center gap-3" aria-label="Home">
-          <PulseMark />
-          <span className="font-mono text-xs tracking-[0.12em] text-ink-dim hidden sm:inline">
-            AS&nbsp;/&nbsp;PORTFOLIO
+          <BrandMark />
+          <span className="text-sm font-semibold text-ink hidden sm:inline">
+            Ather Sayed
           </span>
         </a>
 
