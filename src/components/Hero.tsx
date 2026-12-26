@@ -51,7 +51,7 @@ export default function Hero() {
           {/* Quick stat row */}
           <div className="flex flex-wrap gap-x-8 gap-y-3 lg:grid lg:grid-cols-[repeat(3,auto)] lg:justify-between lg:gap-x-5 mt-10 pt-8 border-t border-line/15">
             {[
-              ["1", "Live app"],
+              ["4", "Live apps"],
               ["64", "RAG eval questions"],
               ["48K", "Orders trained on"],
             ].map(([value, label]) => (

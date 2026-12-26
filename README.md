@@ -2,7 +2,7 @@
 
 Personal portfolio site built from scratch with a custom "technical schematic" design system — steel/navy palette, hairline borders, monospace data readouts — instead of a templated UI kit.
 
-**Live:** [your-deployed-url.com](https://your-deployed-url.com)
+**Live:** https://ather-portfolio-five.vercel.app/
 
 ## Stack
 
@@ -12,7 +12,7 @@ Personal portfolio site built from scratch with a custom "technical schematic" d
 
 ## Sections
 
-- **Hero** — headline, photo, and a "system status" panel: three live apps plus the three Memphis Tours systems (pilot / shadow / internal)
+- **Hero** — headline, photo and key figures
 - **About** — capability breakdown (Full-Stack / Backend / Applied ML)
 - **Experience** — AI Specialist intern at Memphis Tours (Oct 2026 –), plus the independent ML/full-stack specialization
 - **Education** — chronological timeline (school → university → military service)
@@ -21,12 +21,12 @@ Personal portfolio site built from scratch with a custom "technical schematic" d
   - Request Spam Detection — multilingual embeddings classifier, sealed test, fairness audit, shadow mode
   - SalesAI Draft Emails & Itinerary Offers — deterministic gate, code-built offers, model re-voices only
   Group B, personal projects (live, deployed):
-  - [AI-Powered Hospital System](https://github.com/ather8/AI-Powered-Hospital-System) — RBAC, AI triage chatbot, RAG clinical search
-  - [PizzaStore](https://github.com/ather8/Full-Stack-Pizza-Store) — XGBoost demand forecasting, Gemini natural-language queries
-  - [FraudWatch AI](https://github.com/ather8/Fraud_Detection_System) — XGBoost + Isolation Forest fraud detection, ONNX-served
-  - [Game Hub](https://github.com/ather8/game-hub) — React/TypeScript frontend showcase
+  - [Agentic RAG Assistant](https://agentic-rag-assistant-one.vercel.app/) — cited retrieval and a LangGraph agent
+  - [PizzaStore](https://pizza-store-frontend-ruby.vercel.app/) — XGBoost demand forecasting, natural-language queries
+  - [FraudWatch AI](https://fraud-detection-system-t3tj.vercel.app/) — XGBoost + Isolation Forest fraud detection, ONNX-served
+  - [Clinic System](https://clinic-system-wom6.vercel.app/) — role-based clinic management with AI-assisted tools
 - **Skills** — categorized by Frontend / Backend / Databases / AI-ML / Auth & Security / DevOps
-- **Certificates** — 13 certifications (IBM, DeepLearning.AI/Stanford, KodeKloud) with a lightbox viewer
+- **Certificates** — 19 certifications (IBM, DeepLearning.AI/Stanford, KodeKloud) with a lightbox viewer
 - **Contact** — form (via Formspree) + direct links
 
 ## Theming
@@ -61,7 +61,6 @@ src/
 ├── components/
 │   ├── Navbar.tsx
 │   ├── Hero.tsx
-│   ├── StatusPanel.tsx
 │   ├── About.tsx
 │   ├── Education.tsx
 │   ├── Projects.tsx
@@ -75,7 +74,7 @@ src/
 └── index.css        # design tokens (colors, fonts, both themes)
 public/
 ├── ather-photo.jpg
-├── certificates/     # cert-01.jpg – cert-13.jpg
+├── certificates/     # cert-01.jpg – cert-19.jpg
 ├── favicon.svg
 ├── og-image.png
 ├── robots.txt

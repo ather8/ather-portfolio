@@ -42,10 +42,11 @@ const PROJECTS: Project[] = [
     task:
       "Build an end-to-end RAG application with source citations, agentic web search and page fetching, an MCP server, and a documented evaluation set.",
     action:
-      "Built a pgvector-backed retrieval pipeline with citation references, a LangGraph agent with web search and page fetching, a standalone MCP server, and a Next.js interface. Documented a 64-question evaluation set and added automated lint, test, and build checks. The MCP server is a separate integration surface; it is not described as connected to the agent.",
+      "Built a pgvector-backed retrieval pipeline with citation references, a LangGraph agent with web search and page fetching, a standalone MCP server, and a Next.js interface. Documented a 64-question evaluation set and added automated lint, test, and build checks. Embeddings run on ONNX Runtime with multilingual-e5-small. The MCP server is a separate integration surface; it is not described as connected to the agent.",
     result:
-      "A working full-stack knowledge assistant with documented evaluation cases and automated code-quality checks. The project is not hosted; the repository includes the implementation and project documentation.",
+      "A working full-stack knowledge assistant with documented evaluation cases and automated code-quality checks. It is hosted on Vercel with a read-only demo that needs no password.",
     tags: ["Python", "LangGraph", "pgvector", "PostgreSQL", "Next.js", "MCP"],
+    demoUrl: "https://agentic-rag-assistant-one.vercel.app/",
     codeUrl: "https://github.com/ather8/agentic-rag-assistant",
   },
   {
@@ -53,7 +54,7 @@ const PROJECTS: Project[] = [
     highlights: [
       "XGBoost forecast trained on 48,000 orders (MAE 1.74 units)",
       "Plain-language questions, limited to pre-written SQL on a read-only user",
-      "Weekly automatic retraining",
+      "Demo sales data topped up daily",
     ],
     image: "/projects/pizzastore.jpg",
     tag: "PR-02",
@@ -65,10 +66,10 @@ const PROJECTS: Project[] = [
       "Restaurant managers need to plan inventory and staffing around demand, but usually rely on gut instinct — and non-technical staff can't query sales data directly without writing SQL.",
     task: "Build a role-aware restaurant management platform that forecasts demand from real order history and lets managers ask questions about the business in plain language, safely.",
     action:
-      "Built a FastAPI + PostgreSQL backend with JWT auth and role-based access (Admin/Manager/Cashier), atomic bulk checkout, and weekly automatic model retraining via APScheduler. Trained an XGBoost forecasting model on 48,000 real orders (MAE 1.74 units after hyperparameter tuning) for 7-day recursive forecasting. Integrated Gemini for natural-language queries, constrained to pre-written SQL templates running against a read-only database user as a security layer.",
+      "Built a FastAPI + PostgreSQL backend with JWT auth and role-based access (Admin/Manager/Cashier), and atomic bulk checkout. Trained an XGBoost forecasting model on 48,000 real orders (MAE 1.74 units after hyperparameter tuning) for 7-day recursive forecasting. Used an LLM (through FreeModel) for natural-language queries, constrained to pre-written SQL templates running against a read-only database user as a security layer.",
     result:
-      "A deployed system where a manager can ask a plain-English question and get a safe, real answer, plus a working forecasting model that retrains itself weekly — live at pizza-store-frontend-ruby.vercel.app.",
-    tags: ["React", "FastAPI", "XGBoost", "Gemini API"],
+      "A deployed system where a manager can ask a plain-English question and get a safe, real answer, plus a 7-day demand forecast — live at pizza-store-frontend-ruby.vercel.app.",
+    tags: ["React", "FastAPI", "XGBoost", "LLM API"],
     demoUrl: "https://pizza-store-frontend-ruby.vercel.app",
     codeUrl: "https://github.com/ather8/Full-Stack-Pizza-Store",
   },
@@ -93,13 +94,14 @@ const PROJECTS: Project[] = [
     result:
       "A system tuned to ~75% recall / ~85% precision at a 0.97 decision threshold on held-out data — a deliberate trade-off to catch more real fraud at the cost of more cases for analysts to review.",
     tags: ["React", "FastAPI", "XGBoost", "ONNX"],
+    demoUrl: "https://fraud-detection-system-t3tj.vercel.app/",
     codeUrl: "https://github.com/ather8/Fraud_Detection_System",
   },
   {
     id: "clinic",
     highlights: [
       "Five roles with separate access",
-      "AI triage chat, report summaries and OCR",
+      "AI triage chat, report summaries and image text reading",
       "Installable PWA, wrapped for Android",
     ],
     image: "/projects/clinic.jpg",
@@ -112,10 +114,11 @@ const PROJECTS: Project[] = [
       "Clinics need to manage patients, appointments, and billing across different staff roles, while giving patients a simple self-service way to book and track care from their phone.",
     task: "Rebuild an earlier prototype into a proper mobile-first PWA that serves five distinct roles with the right access boundaries, plus AI tooling to speed up clinical work.",
     action:
-      "Built a Django REST Framework + PostgreSQL backend with RBAC across 5 roles (admin, doctor, nurse, receptionist, patient), automatic double-booking prevention, and a billing workflow. Added an AI triage chat, Gemini-powered medical report summarization, and OCR document extraction. Shipped as an installable, offline-capable PWA and wrapped natively for Android via Capacitor, with the Django backend and React frontend packaged as separate Docker services.",
+      "Built a Django REST Framework + PostgreSQL backend with RBAC across 5 roles (admin, doctor, nurse, receptionist, patient), automatic double-booking prevention, and a billing workflow. Added an AI triage chat, LLM-powered medical report summarization, and text extraction from images with a vision model. Shipped as an installable, offline-capable PWA and wrapped natively for Android via Capacitor, with the Django backend and React frontend packaged as separate Docker services.",
     result:
       "An installable mobile-first system covering patient booking, staff workflows, billing, and AI-assisted triage.",
-    tags: ["Django", "React", "PostgreSQL", "PWA", "Gemini"],
+    tags: ["Django", "React", "PostgreSQL", "PWA", "LLM API"],
+    demoUrl: "https://clinic-system-wom6.vercel.app/",
     codeUrl: "https://github.com/ather8/clinic-system",
   }
 ];
