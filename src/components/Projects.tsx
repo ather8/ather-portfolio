@@ -18,26 +18,27 @@ type Project = {
     note: string;
   };
   contributionAreas?: { title: string; detail: string }[];
+  workflowDetails?: { title: string; detail: string }[];
 };
 
 const PROJECTS: Project[] = [
   {
-    id: "clinic",
+    id: "agentic-rag",
     tag: "PR-01",
-    date: "JUN 2026",
-    name: "Clinic System",
+    date: "DEC 2026",
+    name: "Agentic RAG Assistant",
     summary:
-      "Mobile-first clinic management system with a patient portal, staff dashboard, and AI-assisted clinical tools.",
+      "A citation-backed knowledge assistant combining retrieval, a LangGraph agent, web research, and a Next.js interface.",
     situation:
-      "Clinics need to manage patients, appointments, and billing across different staff roles, while giving patients a simple self-service way to book and track care from their phone.",
-    task: "Rebuild an earlier prototype into a proper mobile-first PWA that serves five distinct roles with the right access boundaries, plus AI tooling to speed up clinical work.",
+      "Knowledge assistants need to retrieve relevant source material and make it possible to inspect where an answer came from, while handling questions that require information beyond the uploaded knowledge base.",
+    task:
+      "Build an end-to-end RAG application with source citations, agentic web search and page fetching, an MCP server, and a documented evaluation set.",
     action:
-      "Built a Django REST Framework + PostgreSQL backend with RBAC across 5 roles (admin, doctor, nurse, receptionist, patient), automatic double-booking prevention, and a billing workflow. Added an AI triage chat, Gemini-powered medical report summarization, and OCR document extraction. Shipped as an installable, offline-capable PWA and wrapped natively for Android via Capacitor, with the Django backend and React frontend deployed as separate Docker services on Railway.",
+      "Built a pgvector-backed retrieval pipeline with citation references, a LangGraph agent with web search and page fetching, a standalone MCP server, and a Next.js interface. Documented a 64-question evaluation set and added automated lint, test, and build checks. The MCP server is a separate integration surface; it is not described as connected to the agent.",
     result:
-      "A deployed, installable mobile-first system live at clinic-system.up.railway.app, covering patient booking, staff workflows, billing, and AI-assisted triage.",
-    tags: ["Django", "React", "PostgreSQL", "PWA", "Gemini"],
-    demoUrl: "https://clinic-system.up.railway.app/",
-    codeUrl: "https://github.com/ather8/clinic-system",
+      "A working full-stack knowledge assistant with documented evaluation cases and automated code-quality checks. The project is not hosted; the repository includes the implementation and project documentation.",
+    tags: ["Python", "LangGraph", "pgvector", "PostgreSQL", "Next.js", "MCP"],
+    codeUrl: "https://github.com/ather8/agentic-rag-assistant",
   },
   {
     id: "pizzastore",
@@ -75,6 +76,24 @@ const PROJECTS: Project[] = [
     demoUrl: "https://fraudwatchai.up.railway.app/",
     codeUrl: "https://github.com/ather8/Fraud_Detection_System",
   },
+  {
+    id: "clinic",
+    tag: "PR-04",
+    date: "JUN 2026",
+    name: "Clinic System",
+    summary:
+      "Mobile-first clinic management system with a patient portal, staff dashboard, and AI-assisted clinical tools.",
+    situation:
+      "Clinics need to manage patients, appointments, and billing across different staff roles, while giving patients a simple self-service way to book and track care from their phone.",
+    task: "Rebuild an earlier prototype into a proper mobile-first PWA that serves five distinct roles with the right access boundaries, plus AI tooling to speed up clinical work.",
+    action:
+      "Built a Django REST Framework + PostgreSQL backend with RBAC across 5 roles (admin, doctor, nurse, receptionist, patient), automatic double-booking prevention, and a billing workflow. Added an AI triage chat, Gemini-powered medical report summarization, and OCR document extraction. Shipped as an installable, offline-capable PWA and wrapped natively for Android via Capacitor, with the Django backend and React frontend deployed as separate Docker services on Railway.",
+    result:
+      "A deployed, installable mobile-first system live at clinic-system.up.railway.app, covering patient booking, staff workflows, billing, and AI-assisted triage.",
+    tags: ["Django", "React", "PostgreSQL", "PWA", "Gemini"],
+    demoUrl: "https://clinic-system.up.railway.app/",
+    codeUrl: "https://github.com/ather8/clinic-system",
+  }
 ];
 
 
@@ -122,6 +141,27 @@ const WORK_PROJECTS: Project[] = [
     },
   },
   {
+    id: "salesai",
+    tag: "MT-03",
+    date: "OCT 2026",
+    name: "SalesAI — Draft Emails & Itinerary Offers",
+    summary:
+      "An assistant that drafts client emails and builds day-by-day itinerary offers for sales reps, with a deterministic gate in front of every draft.",
+    situation:
+      "Reps spend time hand-assembling package emails from the website's trip pages, and a model-written draft can mix languages, invent packages, add uninvited payment plans or leak internal costs.",
+    task: "Work on the draft-email pipeline and the package-offer builder so that every client-facing draft is in the client's language, uses only real products and carries no internal figures. The model must never be able to change a fact.",
+    action:
+      "On the draft side: lead form in, typed facts out, scoped catalogue search, brief, draft, then a gate of always-run checks (one company, one language, no unsolicited payment breakdown or discounts, only real products, no internal costs, no placeholders, no invented credentials). On the offer side: a rep picks a trip by website link or program id, the service finds it in the website catalogue and lays out the whole offer in code as typed pieces. Dates, prices and which list an item sits in are written by code and never sent to the model. The model re-voices only the opening and closing, and every returned segment is compared to its original for the same numbers, links and claims. If the model step fails, the rep still gets the code-built offer.",
+    result:
+      "A deployed FastAPI service covered by automated rule tests, plus golden tests that run the real model and assert the one honest invariant for a non-deterministic system: no violation ever gets through.",
+    tags: ["Python", "FastAPI", "Gemini / Vertex", "MySQL", "pytest"],
+    work: {
+      company: "Memphis Tours",
+      status: "Internal",
+      note: "Internal company system — no public demo or code.",
+    },
+  },
+  {
     id: "uae",
     tag: "MT-04",
     date: "2026",
@@ -142,32 +182,15 @@ const WORK_PROJECTS: Project[] = [
       { title: "Evaluation Infrastructure", detail: "Built an evaluation runner with automatic graders and a side-by-side review page, and prepared 56 sales-email evaluation cases." },
       { title: "React & TypeScript Dashboard", detail: "Built a dashboard with email sign-in, invitations, and user management." },
     ],
+    workflowDetails: [
+      { title: "Sales-email profile", detail: "A sales-email profile is documented as a draft, not presented as a finished production feature." },
+      { title: "Itinerary lookup", detail: "The lookup checks the website first and falls back to the database when the website does not provide the needed result." },
+    ],
     tags: ["Python", "MCP", "Tool Calling", "Evaluation", "React", "TypeScript"],
     work: {
       company: "Memphis Tours",
       status: "Internal company work",
       note: "Two-person engineering team · No public demo or source code.",
-    },
-  },
-  {
-    id: "salesai",
-    tag: "MT-03",
-    date: "OCT 2026",
-    name: "SalesAI — Draft Emails & Itinerary Offers",
-    summary:
-      "An assistant that drafts client emails and builds day-by-day itinerary offers for sales reps, with a deterministic gate in front of every draft.",
-    situation:
-      "Reps spend time hand-assembling package emails from the website's trip pages, and a model-written draft can mix languages, invent packages, add uninvited payment plans or leak internal costs.",
-    task: "Work on the draft-email pipeline and the package-offer builder so that every client-facing draft is in the client's language, uses only real products and carries no internal figures. The model must never be able to change a fact.",
-    action:
-      "On the draft side: lead form in, typed facts out, scoped catalogue search, brief, draft, then a gate of always-run checks (one company, one language, no unsolicited payment breakdown or discounts, only real products, no internal costs, no placeholders, no invented credentials). On the offer side: a rep picks a trip by website link or program id, the service finds it in the website catalogue and lays out the whole offer in code as typed pieces. Dates, prices and which list an item sits in are written by code and never sent to the model. The model re-voices only the opening and closing, and every returned segment is compared to its original for the same numbers, links and claims. If the model step fails, the rep still gets the code-built offer.",
-    result:
-      "A deployed FastAPI service covered by automated rule tests, plus golden tests that run the real model and assert the one honest invariant for a non-deterministic system: no violation ever gets through.",
-    tags: ["Python", "FastAPI", "Gemini / Vertex", "MySQL", "pytest"],
-    work: {
-      company: "Memphis Tours",
-      status: "Internal",
-      note: "Internal company system — no public demo or code.",
     },
   },
 ];
@@ -240,6 +263,33 @@ function ProjectCard({ project }: { project: Project }) {
           <p className="text-[13px] text-ink-dim leading-relaxed">{project.action}</p>
         </div>
       )}
+      {project.workflowDetails && (
+        <div className="rounded-xl border border-line/15 bg-bg-panel-2/30 p-4 sm:p-5">
+          <span className="sheet-tag block mb-3">Related workflow details</span>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {project.workflowDetails.map((item) => (
+              <div key={item.title}>
+                <h4 className="text-sm font-semibold text-ink mb-1">{item.title}</h4>
+                <p className="text-[13px] text-ink-dim leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5 pt-4 border-t border-line/15">
+            <span className="sheet-tag block mb-3">Request flow · simplified</span>
+            <div className="flex flex-wrap items-center gap-2" aria-label="Request flows through permissions, privacy, model and tools, guard, then reply">
+              {["Request", "Permissions", "Privacy", "Model & tools", "Guard", "Reply"].map((step, index) => (
+                <div key={step} className="flex items-center gap-2">
+                  <span className="rounded-md border border-line/20 bg-bg-panel px-3 py-2 font-mono text-[10px] sm:text-[11px] text-ink">
+                    {step}
+                  </span>
+                  {index < 5 && <span className="font-mono text-ink-faint" aria-hidden="true">→</span>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       <div>
         <span className="sheet-tag block mb-1">Result</span>
         <p className="text-[13px] text-ink-dim leading-relaxed">
@@ -324,8 +374,8 @@ export default function Projects() {
 
         <GroupHeading
           tag="B"
-          title="Personal projects"
-          blurb="Live, deployed full-stack apps I built on my own."
+          title="Selected personal projects"
+          blurb="Independent AI and full-stack projects. Demo and source links are shown where publicly available."
         />
         <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-6">
           {PROJECTS.map((p) => (

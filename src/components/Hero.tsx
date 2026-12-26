@@ -36,7 +36,7 @@ export default function Hero() {
           <div className="flex flex-wrap gap-3">
             <a
               href="#projects"
-              className="action-primary"
+              className="font-mono text-xs tracking-[0.1em] uppercase bg-accent text-accent-ink px-5 py-3 hover:opacity-90 transition-opacity"
             >
               View Projects
             </a>
@@ -44,13 +44,13 @@ export default function Hero() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="action-secondary"
+              className="font-mono text-xs tracking-[0.1em] uppercase border border-line/30 text-ink-dim px-5 py-3 hover:text-ink hover:border-line/50 transition-colors"
             >
               Résumé
             </a>
             <a
               href="#contact"
-              className="action-secondary"
+              className="font-mono text-xs tracking-[0.1em] uppercase border border-line/30 text-ink-dim px-5 py-3 hover:text-ink hover:border-line/50 transition-colors"
             >
               Contact
             </a>
@@ -60,7 +60,7 @@ export default function Hero() {
           <div className="flex flex-wrap gap-x-8 gap-y-3 mt-10 pt-8 border-t border-line/15">
             {[
               ["3", "Live apps"],
-              ["3", "Memphis AI systems"],
+              ["4", "Memphis Tours case studies"],
               ["48K", "Orders trained on"],
               ["19", "Certifications"],
             ].map(([value, label]) => (
