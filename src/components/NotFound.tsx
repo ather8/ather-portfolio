@@ -1,6 +1,6 @@
 export default function NotFound() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-6">
+    <section className="min-h-[calc(100vh/var(--page-zoom))] flex items-center justify-center px-6">
       <div className="max-w-md text-center">
         <p className="eyebrow mb-4">ERR / 404</p>
         <h1 className="text-3xl md:text-4xl font-semibold text-ink mb-4">

@@ -57,7 +57,7 @@ export default function Hero() {
           </div>
 
           {/* Quick stat row */}
-          <div className="flex flex-wrap gap-x-8 gap-y-3 mt-10 pt-8 border-t border-line/15">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 lg:grid lg:grid-cols-[repeat(4,auto)] lg:justify-between lg:gap-x-5 mt-10 pt-8 border-t border-line/15">
             {[
               ["3", "Live apps"],
               ["4", "Memphis Tours case studies"],

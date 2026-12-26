@@ -59,6 +59,15 @@
   }
 }
 
+/* Larger screens: scale the whole page so fixed-px text grows too.
+   Below 1280px nothing changes. Divide vh values by --page-zoom. */
+:root { --page-zoom: 1; }
+@media (min-width: 1280px) { :root { --page-zoom: 1.1; } }
+@media (min-width: 1536px) { :root { --page-zoom: 1.25; } }
+@media (min-width: 1800px) { :root { --page-zoom: 1.4; } }
+@media (min-width: 2400px) { :root { --page-zoom: 1.7; } }
+html { zoom: var(--page-zoom); }
+
 @layer utilities {
   .container-sheet {
     @apply max-w-sheet mx-auto px-5 sm:px-6 relative z-10;

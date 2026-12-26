@@ -231,7 +231,7 @@ function Lightbox({
         <img
           src={cert.image}
           alt={cert.title}
-          className="w-full max-h-[70vh] object-contain bg-bg-panel-2"
+          className="w-full max-h-[calc(70vh/var(--page-zoom))] object-contain bg-bg-panel-2"
         />
 
         <div className="p-5 border-t border-line/15">
