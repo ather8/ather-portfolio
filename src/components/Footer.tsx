@@ -13,26 +13,7 @@ const SOCIAL_LINKS = [
 ];
 
 function BrandMark() {
-  return (
-    <div className="w-8 h-8 rounded-[3px] bg-accent flex items-center justify-center shrink-0">
-      <svg width="23" height="23" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path
-          d="M4.5 35 12.5 13 20.5 35M8 27.5h9"
-          stroke="#F1F0E9"
-          strokeWidth="4.2"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
-        />
-        <path
-          d="M41 16.5C39.3 14.2 37.2 13 34.7 13c-3.5 0-5.9 2.100-5.900 5.100 0 3.400 2.800 4.600 6.200 5.600 4.200 1.200 6.500 2.700 6.500 6.000C41.500 33.100 38.700 35 35 35c-2.800 0-5.200-1.100-7-3.100"
-          stroke="#F1F0E9"
-          strokeWidth="4.2"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
-        />
-      </svg>
-    </div>
-  );
+  return <img src="/logo.svg" alt="" width={32} height={32} className="w-8 h-8 shrink-0" />;
 }
 
 export default function Footer() {
