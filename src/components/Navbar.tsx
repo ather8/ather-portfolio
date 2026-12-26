@@ -53,7 +53,7 @@ function ThemeToggle() {
 
 function BrandMark() {
   return (
-    <div className="w-8 h-8 rounded-[3px] bg-[#0068D6] flex items-center justify-center shrink-0">
+    <div className="w-8 h-8 rounded-[3px] bg-accent flex items-center justify-center shrink-0">
       <svg width="23" height="23" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
           d="M4.5 35 12.5 13 20.5 35M8 27.5h9"
