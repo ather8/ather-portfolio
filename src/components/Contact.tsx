@@ -55,7 +55,7 @@ export default function Contact() {
           {/* Left: intro + direct links */}
           <div>
             <h2 className="text-2xl md:text-3xl font-semibold text-ink leading-snug mb-4">
-              Have a project in mind, or just want to talk shop?
+              Hiring for an AI or full-stack role?
             </h2>
             <p className="text-ink-dim leading-relaxed mb-8">
               I'm open to full-stack and applied-AI roles, freelance work, or
@@ -95,7 +95,7 @@ export default function Contact() {
                 required
                 value={form.name}
                 onChange={handleChange}
-                className="w-full bg-bg-panel border border-line/25 px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-accent/50 transition-colors"
+                className="w-full rounded-lg bg-bg-panel border border-line/25 px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-accent/50 transition-colors"
                 placeholder="Your name"
               />
             </div>
@@ -111,7 +111,7 @@ export default function Contact() {
                 required
                 value={form.email}
                 onChange={handleChange}
-                className="w-full bg-bg-panel border border-line/25 px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-accent/50 transition-colors"
+                className="w-full rounded-lg bg-bg-panel border border-line/25 px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-accent/50 transition-colors"
                 placeholder="you@example.com"
               />
             </div>
@@ -127,7 +127,7 @@ export default function Contact() {
                 rows={5}
                 value={form.message}
                 onChange={handleChange}
-                className="w-full bg-bg-panel border border-line/25 px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-accent/50 transition-colors resize-none"
+                className="w-full rounded-lg bg-bg-panel border border-line/25 px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-accent/50 transition-colors resize-none"
                 placeholder="What are you thinking about?"
               />
             </div>

@@ -30,11 +30,11 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Experience />
-        <Education />
         <Projects />
+        <Experience />
+        <About />
         <Skills />
+        <Education />
         <Certificates />
         <Contact />
       </main>

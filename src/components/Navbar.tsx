@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#education", label: "Education" },
   { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
   { href: "#certificates", label: "Certificates" },
   { href: "#contact", label: "Contact" },
 ];
@@ -43,7 +43,7 @@ function ThemeToggle() {
       aria-label={`Switch to ${theme === "blueprint" ? "light" : "dark"} mode`}
       aria-pressed={theme === "diazo"}
       title={`Switch to ${theme === "blueprint" ? "light" : "dark"} mode`}
-      className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line/25 bg-bg-panel px-3 text-[11px] font-mono tracking-[0.08em] text-ink-dim transition-all hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line/25 bg-bg-panel px-3 text-xs font-mono tracking-[0.08em] text-ink-dim transition-all hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       {theme === "blueprint" ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
       <span>{theme === "blueprint" ? "LIGHT" : "DARK"}</span>
@@ -87,7 +87,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-dim hover:text-ink transition-colors"
+              className="font-mono text-xs tracking-[0.1em] uppercase text-ink-dim hover:text-ink transition-colors"
             >
               {link.label}
             </a>

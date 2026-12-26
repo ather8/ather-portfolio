@@ -1,7 +1,7 @@
 const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];
@@ -41,8 +41,8 @@ export default function Footer() {
             <PulseMark />
             <div>
               <p className="text-sm font-semibold text-ink">Ather Sayed</p>
-              <p className="font-mono text-[11px] text-ink-faint tracking-[0.06em]">
-                Full-Stack Engineer
+              <p className="font-mono text-xs text-ink-faint tracking-[0.06em]">
+                AI & Full-Stack Engineer
               </p>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function Footer() {
               <a
                 key={link.href}
                 href={link.href}
-                className="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-faint hover:text-ink transition-colors"
+                className="font-mono text-xs tracking-[0.08em] uppercase text-ink-faint hover:text-ink transition-colors"
               >
                 {link.label}
               </a>
@@ -68,7 +68,7 @@ export default function Footer() {
                 href={link.href}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
                 rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-dim hover:text-accent transition-colors"
+                className="font-mono text-xs tracking-[0.08em] uppercase text-ink-dim hover:text-accent transition-colors"
               >
                 {link.label}
               </a>
@@ -77,12 +77,12 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mt-10 pt-6 border-t border-line/10">
-          <p className="font-mono text-[10px] text-ink-faint tracking-[0.04em]">
+          <p className="font-mono text-[11px] text-ink-faint tracking-[0.04em]">
             © {year} Ather Sayed. Built with React, TypeScript &amp; Tailwind.
           </p>
           <a
             href="#top"
-            className="font-mono text-[10px] tracking-[0.08em] uppercase text-ink-faint hover:text-ink transition-colors"
+            className="font-mono text-[11px] tracking-[0.08em] uppercase text-ink-faint hover:text-ink transition-colors"
           >
             Back to top ↑
           </a>

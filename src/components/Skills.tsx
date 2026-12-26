@@ -12,7 +12,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section-space">
       <div className="container-sheet">
-        <p className="eyebrow mb-3">05 / Technical toolkit</p>
+        <p className="eyebrow mb-3">04 / Technical toolkit</p>
         <div className="sheet-rule" />
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
           <h2 className="text-3xl sm:text-4xl font-semibold">Tools I use to <span className="accent-text">ship.</span></h2>

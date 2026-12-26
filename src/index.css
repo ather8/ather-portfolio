@@ -11,7 +11,7 @@
     --bg-panel-2: 240 7% 15%;
     --ink: 30 18% 94%;
     --ink-dim: 225 9% 70%;
-    --ink-faint: 225 7% 52%;
+    --ink-faint: 225 8% 62%;
     --line: 225 9% 65%;
     --line-strong: 225 9% 78%;
     --accent: 340 58% 48%;
@@ -27,7 +27,7 @@
     --bg-panel-2: 215 30% 91%;
     --ink: 222 34% 14%;
     --ink-dim: 218 18% 35%;
-    --ink-faint: 218 12% 49%;
+    --ink-faint: 218 14% 40%;
     --line: 218 22% 42%;
     --line-strong: 218 25% 30%;
     --accent: 211 100% 42%;
@@ -76,7 +76,7 @@ html { zoom: var(--page-zoom); }
     @apply font-mono text-xs tracking-[0.14em] uppercase text-accent font-medium;
   }
   .sheet-tag {
-    @apply font-mono text-[11px] tracking-[0.12em] uppercase text-ink-faint whitespace-nowrap;
+    @apply font-mono text-xs tracking-[0.12em] uppercase text-ink-faint whitespace-nowrap;
   }
   .sheet-rule {
     @apply h-px w-full bg-line/25 mb-11;

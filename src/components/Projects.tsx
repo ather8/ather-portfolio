@@ -4,6 +4,8 @@ type Project = {
   date: string;
   name: string;
   summary: string;
+  highlights: string[];
+  image?: string;
   situation: string;
   task: string;
   action: string;
@@ -24,6 +26,12 @@ type Project = {
 const PROJECTS: Project[] = [
   {
     id: "agentic-rag",
+    highlights: [
+      "pgvector retrieval with inspectable citations",
+      "LangGraph agent with web search, plus a standalone MCP server",
+      "64-question evaluation set and automated checks",
+    ],
+    image: "/projects/agentic-rag.jpg",
     tag: "PR-01",
     date: "DEC 2026",
     name: "Agentic RAG Assistant",
@@ -42,6 +50,12 @@ const PROJECTS: Project[] = [
   },
   {
     id: "pizzastore",
+    highlights: [
+      "XGBoost forecast trained on 48,000 orders (MAE 1.74 units)",
+      "Plain-language questions, limited to pre-written SQL on a read-only user",
+      "Weekly automatic retraining",
+    ],
+    image: "/projects/pizzastore.jpg",
     tag: "PR-02",
     date: "JUL 2026",
     name: "PizzaStore",
@@ -60,6 +74,12 @@ const PROJECTS: Project[] = [
   },
   {
     id: "fraud",
+    highlights: [
+      "~75% recall / ~85% precision on held-out data",
+      "XGBoost plus Isolation Forest, served with ONNX Runtime",
+      "Time-based split to avoid leakage",
+    ],
+    image: "/projects/fraud.jpg",
     tag: "PR-03",
     date: "APR 2026",
     name: "FraudWatch AI",
@@ -78,6 +98,12 @@ const PROJECTS: Project[] = [
   },
   {
     id: "clinic",
+    highlights: [
+      "Five roles with separate access",
+      "AI triage chat, report summaries and OCR",
+      "Installable PWA, wrapped for Android",
+    ],
+    image: "/projects/clinic.jpg",
     tag: "PR-04",
     date: "JUN 2026",
     name: "Clinic System",
@@ -100,6 +126,11 @@ const PROJECTS: Project[] = [
 const WORK_PROJECTS: Project[] = [
   {
     id: "momo",
+    highlights: [
+      "Prices come only from the ERP and are totalled in code",
+      "A person approves quotes during the pilot",
+      "Safety behaviour is tested and fails closed",
+    ],
     tag: "MT-01",
     date: "OCT 2026",
     name: "Momo — Messenger AI Sales Assistant",
@@ -121,6 +152,11 @@ const WORK_PROJECTS: Project[] = [
   },
   {
     id: "spam",
+    highlights: [
+      "Precision-first and multilingual",
+      "Sealed test set and fairness audit",
+      "Runs in shadow mode: nothing is acted on",
+    ],
     tag: "MT-02",
     date: "OCT 2026",
     name: "Request Spam Detection",
@@ -142,6 +178,11 @@ const WORK_PROJECTS: Project[] = [
   },
   {
     id: "salesai",
+    highlights: [
+      "Always-run checks in front of every draft",
+      "Dates and prices written by code, not the model",
+      "Code-built offer still works if the model fails",
+    ],
     tag: "MT-03",
     date: "OCT 2026",
     name: "SalesAI — Draft Emails & Itinerary Offers",
@@ -163,6 +204,11 @@ const WORK_PROJECTS: Project[] = [
   },
   {
     id: "uae",
+    highlights: [
+      "Native tool calling and MCP tool servers",
+      "Masking of personal data and safety checks",
+      "Evaluation runner and React dashboard",
+    ],
     tag: "MT-04",
     date: "2026",
     name: "Memphis Tours — Unified AI Engine",
@@ -201,13 +247,22 @@ function ProjectCard({ project }: { project: Project }) {
       <span className="reg-mark -top-px -left-px" />
       <span className="reg-mark -top-px -right-px rotate-90" />
 
+      {project.image && (
+        <img
+          src={project.image}
+          alt={`${project.name} preview`}
+          loading="lazy"
+          className="w-full aspect-[1.9/1] object-cover object-top rounded-lg border border-line/20"
+        />
+      )}
+
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] text-ink-faint tracking-[0.1em]">
+            <span className="font-mono text-xs text-ink-faint tracking-[0.1em]">
               {project.tag}
             </span>
-            <span className="font-mono text-[11px] text-ink-faint/60 tracking-[0.1em]">
+            <span className="font-mono text-xs text-ink-faint/60 tracking-[0.1em]">
               · {project.date}
             </span>
           </div>
@@ -216,7 +271,7 @@ function ProjectCard({ project }: { project: Project }) {
           </h3>
         </div>
         {project.work && (
-          <span className="shrink-0 font-mono text-[10px] tracking-[0.08em] uppercase text-accent border border-accent/40 px-2 py-1">
+          <span className="shrink-0 font-mono text-[11px] tracking-[0.08em] uppercase text-accent border border-accent/40 px-2 py-1">
             {project.work.status}
           </span>
         )}
@@ -224,12 +279,32 @@ function ProjectCard({ project }: { project: Project }) {
 
       <p className="text-sm text-ink-dim leading-relaxed">{project.summary}</p>
 
+      <ul className="flex flex-col gap-1.5">
+        {project.highlights.map((h) => (
+          <li key={h} className="text-[13px] text-ink-dim leading-relaxed flex gap-2">
+            <span className="text-accent" aria-hidden="true">•</span>
+            {h}
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap gap-2 pt-1">
+        {project.tags.map((t) => (
+          <span
+            key={t}
+            className="font-mono text-[11px] tracking-[0.06em] uppercase text-ink-faint border border-line/20 px-2 py-1"
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+
       <details className="group">
-        <summary className="cursor-pointer font-mono text-[11px] tracking-[0.08em] uppercase text-ink-faint hover:text-ink-dim transition-colors list-none flex items-center gap-1.5">
+        <summary className="cursor-pointer font-mono text-xs tracking-[0.08em] uppercase text-ink-faint hover:text-ink-dim transition-colors list-none flex items-center gap-1.5">
           <span className="inline-block transition-transform group-open:rotate-90">
             ›
           </span>
-          Situation &amp; Task
+          Read details
         </summary>
         <div className="mt-3 pl-4 border-l border-line/15 flex flex-col gap-3">
           <div>
@@ -244,14 +319,12 @@ function ProjectCard({ project }: { project: Project }) {
               {project.task}
             </p>
           </div>
-        </div>
-      </details>
 
       {project.contributionAreas ? (
         <div className="grid sm:grid-cols-2 gap-3">
           {project.contributionAreas.map((area, index) => (
             <div key={area.title} className="rounded-lg border border-line/15 bg-bg-panel-2/40 p-4">
-              <p className="font-mono text-[10px] tracking-[0.08em] text-accent mb-2">CONTRIBUTION / 0{index + 1}</p>
+              <p className="font-mono text-[11px] tracking-[0.08em] text-accent mb-2">CONTRIBUTION / 0{index + 1}</p>
               <h4 className="text-sm font-semibold text-ink mb-2">{area.title}</h4>
               <p className="text-[13px] text-ink-dim leading-relaxed">{area.detail}</p>
             </div>
@@ -279,7 +352,7 @@ function ProjectCard({ project }: { project: Project }) {
             <div className="flex flex-wrap items-center gap-2" aria-label="Request flows through permissions, privacy, model and tools, guard, then reply">
               {["Request", "Permissions", "Privacy", "Model & tools", "Guard", "Reply"].map((step, index) => (
                 <div key={step} className="flex items-center gap-2">
-                  <span className="rounded-md border border-line/20 bg-bg-panel px-3 py-2 font-mono text-[10px] sm:text-[11px] text-ink">
+                  <span className="rounded-md border border-line/20 bg-bg-panel px-3 py-2 font-mono text-[11px] sm:text-xs text-ink">
                     {step}
                   </span>
                   {index < 5 && <span className="font-mono text-ink-faint" aria-hidden="true">→</span>}
@@ -296,20 +369,11 @@ function ProjectCard({ project }: { project: Project }) {
           {project.result}
         </p>
       </div>
-
-      <div className="flex flex-wrap gap-2 pt-1">
-        {project.tags.map((t) => (
-          <span
-            key={t}
-            className="font-mono text-[10px] tracking-[0.06em] uppercase text-ink-faint border border-line/20 px-2 py-1"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
+        </div>
+      </details>
 
       {project.work && (
-        <p className="font-mono text-[11px] tracking-[0.04em] text-ink-faint mt-2 pt-4 border-t border-line/10">
+        <p className="font-mono text-xs tracking-[0.04em] text-ink-faint mt-2 pt-4 border-t border-line/10">
           {project.work.company} · {project.work.note}
         </p>
       )}
@@ -320,7 +384,7 @@ function ProjectCard({ project }: { project: Project }) {
             href={project.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="action-primary min-h-[44px] text-center"
+            className="action-primary text-center"
           >
             Live Demo
           </a>
@@ -330,7 +394,7 @@ function ProjectCard({ project }: { project: Project }) {
             href={project.codeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs tracking-[0.08em] uppercase border border-line/25 text-ink-dim px-4 py-3 text-center hover:text-ink hover:border-line/40 transition-colors min-h-[44px] flex items-center justify-center"
+            className="action-secondary"
           >
             View Code
           </a>
@@ -344,7 +408,7 @@ function GroupHeading({ tag, title, blurb }: { tag: string; title: string; blurb
   return (
     <div className="mb-5 flex flex-col gap-1">
       <div className="flex items-baseline gap-3">
-        <span className="font-mono text-[11px] text-accent tracking-[0.08em]">
+        <span className="font-mono text-xs text-accent tracking-[0.08em]">
           {tag}
         </span>
         <h3 className="text-base font-semibold text-ink">{title}</h3>
@@ -358,7 +422,7 @@ export default function Projects() {
   return (
     <section id="projects" className="py-20 md:py-28">
       <div className="container-sheet">
-        <h2 className="eyebrow mb-3">04 / Projects</h2>
+        <h2 className="eyebrow mb-3">01 / Projects</h2>
         <div className="sheet-rule" />
 
         <GroupHeading

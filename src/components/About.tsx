@@ -20,13 +20,13 @@ export default function About() {
   return (
     <section id="about" className="py-20 md:py-28">
       <div className="container-sheet">
-        <p className="eyebrow mb-3">01 / About</p>
+        <p className="eyebrow mb-3">03 / About</p>
         <div className="sheet-rule" />
 
         <div className="grid md:grid-cols-[0.9fr_1.1fr] gap-12 md:gap-16">
           <div>
             <h2 className="text-2xl md:text-3xl font-semibold text-ink leading-snug mb-6">
-              I build systems people actually use —
+              I build systems people actually&nbsp;use&nbsp;—
               <br className="hidden md:block" />
               not just proof-of-concepts.
             </h2>
@@ -53,11 +53,11 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-4">
+          <div className="grid gap-4 content-start">
             {CAPABILITIES.map((cap) => (
               <div
                 key={cap.code}
-                className="border border-line/20 bg-bg-panel p-5 flex flex-col gap-3"
+                className="rounded-xl border border-line/20 bg-bg-panel p-5 flex flex-col gap-3"
               >
                 <span className="font-mono text-xs text-accent tracking-[0.1em]">
                   {cap.code}

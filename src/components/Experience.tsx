@@ -66,11 +66,11 @@ export default function Experience() {
                   <h3 className="text-base font-semibold text-ink">
                     {role.title}
                   </h3>
-                  <span className="font-mono text-[11px] tracking-[0.08em] text-ink-faint">
+                  <span className="font-mono text-xs tracking-[0.08em] text-ink-faint">
                     {role.range}
                   </span>
                 </div>
-                <p className="font-mono text-[11px] tracking-[0.06em] text-accent mb-3">
+                <p className="font-mono text-xs tracking-[0.06em] text-accent mb-3">
                   {role.company} · {role.location}
                 </p>
                 <p className="text-sm text-ink-dim leading-relaxed mb-3">
@@ -91,7 +91,7 @@ export default function Experience() {
                   {role.stack.map((t) => (
                     <span
                       key={t}
-                      className="font-mono text-[10px] tracking-[0.06em] uppercase text-ink-faint border border-line/20 px-2 py-1"
+                      className="font-mono text-[11px] tracking-[0.06em] uppercase text-ink-faint border border-line/20 px-2 py-1"
                     >
                       {t}
                     </span>
@@ -105,7 +105,7 @@ export default function Experience() {
         <p className="mt-10">
           <a
             href="#projects"
-            className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-dim hover:text-accent transition-colors"
+            className="font-mono text-xs tracking-[0.1em] uppercase text-ink-dim hover:text-accent transition-colors"
           >
             See the Memphis Tours project case studies →
           </a>

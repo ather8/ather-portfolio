@@ -235,7 +235,7 @@ function Lightbox({
         />
 
         <div className="p-5 border-t border-line/15">
-          <span className="font-mono text-[10px] text-ink-faint tracking-[0.08em]">
+          <span className="font-mono text-[11px] text-ink-faint tracking-[0.08em]">
             {cert.tag}
           </span>
           <h3 className="text-base font-semibold text-ink mt-1">
@@ -249,7 +249,7 @@ function Lightbox({
               href={cert.verifyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block mt-3 font-mono text-[11px] tracking-[0.08em] uppercase text-accent hover:opacity-80"
+              className="inline-block mt-3 font-mono text-xs tracking-[0.08em] uppercase text-accent hover:opacity-80"
             >
               Verify Credential →
             </a>
@@ -262,6 +262,11 @@ function Lightbox({
 
 export default function Certificates() {
   const [active, setActive] = useState<Certificate | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const featured = ["CT-01", "CT-02", "CT-03", "CT-04", "CT-07", "CT-09"];
+  const visible = showAll
+    ? CERTIFICATES
+    : CERTIFICATES.filter((c) => featured.includes(c.tag));
 
   return (
     <section id="certificates" className="py-20 md:py-28">
@@ -269,8 +274,8 @@ export default function Certificates() {
         <h2 className="eyebrow mb-3">06 / Certificates</h2>
         <div className="sheet-rule" />
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {CERTIFICATES.map((cert) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
+          {visible.map((cert) => (
             <button
               key={cert.id}
               onClick={() => setActive(cert)}
@@ -285,7 +290,7 @@ export default function Certificates() {
                 />
               </div>
               <div className="p-3">
-                <span className="font-mono text-[10px] text-ink-faint tracking-[0.08em]">
+                <span className="font-mono text-[11px] text-ink-faint tracking-[0.08em]">
                   {cert.tag}
                 </span>
                 <p className="text-xs text-ink-dim mt-1 line-clamp-2">
@@ -295,6 +300,13 @@ export default function Certificates() {
             </button>
           ))}
         </div>
+        <button
+          onClick={() => setShowAll(!showAll)}
+          aria-expanded={showAll}
+          className="action-secondary mt-6"
+        >
+          {showAll ? "Show fewer" : `Show all ${CERTIFICATES.length}`}
+        </button>
       </div>
 
       {active && <Lightbox cert={active} onClose={() => setActive(null)} />}
