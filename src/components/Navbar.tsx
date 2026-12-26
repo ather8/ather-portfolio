@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "#about", label: "About" },
@@ -38,10 +39,14 @@ function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={`Switch to ${theme === "blueprint" ? "light" : "dark"} theme`}
-      className="font-mono text-[11px] tracking-[0.12em] border border-line/25 px-2.5 py-1.5 text-ink-dim hover:text-accent hover:border-accent/40 transition-colors"
+      type="button"
+      aria-label={`Switch to ${theme === "blueprint" ? "light" : "dark"} mode`}
+      aria-pressed={theme === "diazo"}
+      title={`Switch to ${theme === "blueprint" ? "light" : "dark"} mode`}
+      className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line/25 bg-bg-panel px-3 text-[11px] font-mono tracking-[0.08em] text-ink-dim transition-all hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
-      [ {theme === "blueprint" ? "LIGHT" : "DARK"} ]
+      {theme === "blueprint" ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
+      <span>{theme === "blueprint" ? "LIGHT" : "DARK"}</span>
     </button>
   );
 }
@@ -97,7 +102,8 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="w-9 h-9 border border-line/25 flex items-center justify-center"
+            type="button"
+            className="w-9 h-9 rounded-md border border-line/25 bg-bg-panel flex items-center justify-center transition-colors hover:border-accent/50 hover:text-accent"
           >
             <span className="font-mono text-xs text-ink-dim">{open ? "X" : "≡"}</span>
           </button>

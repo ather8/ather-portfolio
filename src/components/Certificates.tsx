@@ -274,7 +274,7 @@ export default function Certificates() {
             <button
               key={cert.id}
               onClick={() => setActive(cert)}
-              className="group relative border border-line/20 bg-bg-panel text-left overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="group relative rounded-xl border border-line/20 bg-bg-panel text-left overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               <div className="aspect-[4/3] overflow-hidden bg-bg-panel-2">
                 <img

@@ -12,7 +12,7 @@ export default function NotFound() {
         </p>
         <a
           href="/"
-          className="inline-block font-mono text-xs tracking-[0.1em] uppercase bg-accent text-accent-ink px-5 py-3 hover:opacity-90 transition-opacity"
+          className="action-primary"
         >
           Back to Home
         </a>

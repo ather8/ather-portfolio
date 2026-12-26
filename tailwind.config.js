@@ -18,8 +18,8 @@ export default {
       },
       fontFamily: {
         display: ["'Space Grotesk'", "sans-serif"],
-        body: ["'IBM Plex Sans'", "sans-serif"],
-        mono: ["'IBM Plex Mono'", "monospace"],
+        body: ["Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"],
       },
       maxWidth: {
         sheet: "1180px",

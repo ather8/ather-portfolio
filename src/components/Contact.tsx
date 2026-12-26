@@ -135,7 +135,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="font-mono text-xs tracking-[0.1em] uppercase bg-accent text-accent-ink px-5 py-3.5 hover:opacity-90 transition-opacity disabled:opacity-50 min-h-[44px]"
+              className="action-primary min-h-[44px] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === "sending" ? "Sending..." : "Send Message"}
             </button>

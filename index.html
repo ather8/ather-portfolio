@@ -2,10 +2,20 @@
 <html lang="en" data-theme="blueprint">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "diazo" || savedTheme === "blueprint") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (_) {
+        /* Keep the default dark theme when storage is unavailable. */
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -19,7 +29,7 @@
       property="og:url"
       content="https://ather-portfolio-five.vercel.app/"
     />
-    <meta property="og:title" content="Ather Sayed — Full-Stack Engineer" />
+    <meta property="og:title" content="Ather Sayed — AI & Full-Stack Engineer" />
     <meta
       property="og:description"
       content="AI Specialist intern at Memphis Tours and full-stack engineer: sales assistants, spam detection, fraud detection, restaurant and clinic systems."
@@ -37,7 +47,7 @@
     />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ather Sayed — Full-Stack Engineer" />
+    <meta name="twitter:title" content="Ather Sayed — AI & Full-Stack Engineer" />
     <meta
       name="twitter:description"
       content="AI Specialist intern at Memphis Tours and full-stack engineer: sales assistants, spam detection, fraud detection, restaurant and clinic systems."
@@ -78,7 +88,7 @@
         ]
       }
     </script>
-    <title>Ather Sayed — Full-Stack Engineer</title>
+    <title>Ather Sayed — AI & Full-Stack Engineer</title>
   </head>
   <body>
     <div id="root"></div>

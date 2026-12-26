@@ -1,139 +1,34 @@
-type SkillLevel = "Core" | "Proficient" | "Familiar";
-
-type Skill = {
-  name: string;
-  level: SkillLevel;
-};
-
-type SkillCategory = {
-  tag: string;
-  title: string;
-  skills: Skill[];
-};
-
-const LEVEL_STRENGTH: Record<SkillLevel, number> = {
-  Core: 3,
-  Proficient: 2,
-  Familiar: 1,
-};
+type SkillCategory = { number: string; title: string; intro: string; skills: string[] };
 
 const CATEGORIES: SkillCategory[] = [
-  {
-    tag: "01",
-    title: "Languages",
-    skills: [
-      { name: "Python", level: "Core" },
-      { name: "TypeScript", level: "Core" },
-      { name: "JavaScript", level: "Core" },
-      { name: "SQL", level: "Core" },
-      { name: "PHP", level: "Familiar" },
-    ],
-  },
-  {
-    tag: "02",
-    title: "Machine Learning & AI",
-    skills: [
-      { name: "TensorFlow", level: "Proficient" },
-      { name: "PyTorch", level: "Proficient" },
-      { name: "Scikit-learn", level: "Core" },
-      { name: "XGBoost", level: "Core" },
-      { name: "OpenCV", level: "Proficient" },
-      { name: "LLMs / RAG", level: "Proficient" },
-      { name: "NLP", level: "Proficient" },
-      { name: "Computer Vision", level: "Proficient" },
-      { name: "Text Embeddings", level: "Proficient" },
-      { name: "LLM Guardrails & Evals", level: "Proficient" },
-    ],
-  },
-  {
-    tag: "03",
-    title: "Web Development",
-    skills: [
-      { name: "React", level: "Core" },
-      { name: "Vite", level: "Core" },
-      { name: "Tailwind CSS", level: "Core" },
-      { name: "REST APIs", level: "Core" },
-      { name: "Django / DRF", level: "Proficient" },
-      { name: "FastAPI", level: "Core" },
-      { name: "Node.js", level: "Familiar" },
-    ],
-  },
-  {
-    tag: "04",
-    title: "MLOps & Tools",
-    skills: [
-      { name: "Docker", level: "Core" },
-      { name: "PostgreSQL", level: "Core" },
-      { name: "MySQL", level: "Proficient" },
-      { name: "pytest", level: "Proficient" },
-      { name: "Git", level: "Core" },
-      { name: "Linux", level: "Proficient" },
-      { name: "CI/CD", level: "Proficient" },
-      { name: "Model Deployment", level: "Proficient" },
-    ],
-  },
+  { number: "01", title: "Languages", intro: "Programming and data", skills: ["Python", "TypeScript", "JavaScript", "SQL", "PHP"] },
+  { number: "02", title: "AI & Machine Learning", intro: "Models, retrieval and evaluation", skills: ["PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "OpenCV", "LLMs / RAG", "LangGraph", "Embeddings", "NLP", "LLM guardrails & evaluation"] },
+  { number: "03", title: "Backend & APIs", intro: "Services and data access", skills: ["FastAPI", "Django / DRF", "REST APIs", "PostgreSQL", "pgvector", "MySQL", "Node.js"] },
+  { number: "04", title: "Frontend", intro: "Interfaces and product delivery", skills: ["React", "Vite", "Next.js", "Tailwind CSS", "Responsive UI"] },
+  { number: "05", title: "Engineering Tools", intro: "Development and delivery", skills: ["Git", "Docker", "Linux", "pytest", "CI/CD", "ONNX Runtime", "MCP"] },
 ];
-
-function SignalBars({ level }: { level: SkillLevel }) {
-  const strength = LEVEL_STRENGTH[level];
-  return (
-    <div className="flex items-center gap-1" aria-hidden="true">
-      {[1, 2, 3].map((bar) => (
-        <span
-          key={bar}
-          className={`w-1 rounded-sm ${
-            bar === 1 ? "h-2" : bar === 2 ? "h-3" : "h-4"
-          } ${bar <= strength ? "bg-accent" : "bg-line/25"}`}
-        />
-      ))}
-    </div>
-  );
-}
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 md:py-28">
+    <section id="skills" className="section-space">
       <div className="container-sheet">
-        <h2 className="eyebrow mb-3">05 / Skills</h2>
+        <p className="eyebrow mb-3">05 / Technical toolkit</p>
         <div className="sheet-rule" />
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {CATEGORIES.map((cat) => (
-            <div
-              key={cat.tag}
-              className="border border-line/20 bg-bg-panel p-5"
-            >
-              <div className="flex items-baseline gap-2 mb-4">
-                <span className="font-mono text-[11px] text-accent tracking-[0.08em]">
-                  {cat.tag}
-                </span>
-                <h3 className="text-sm font-semibold text-ink">{cat.title}</h3>
-              </div>
-              <ul className="flex flex-col gap-3">
-                {cat.skills.map((skill) => (
-                  <li
-                    key={skill.name}
-                    className="flex items-center justify-between gap-3"
-                  >
-                    <span className="text-[13px] text-ink-dim">
-                      {skill.name}
-                    </span>
-                    <SignalBars level={skill.level} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+          <h2 className="text-3xl sm:text-4xl font-semibold">Tools I use to <span className="accent-text">ship.</span></h2>
+          <p className="text-sm text-ink-dim max-w-md">A practical toolkit spanning applied AI, backend systems, and user-facing applications.</p>
         </div>
-
-        <div className="flex items-center gap-6 mt-8 pt-6 border-t border-line/10">
-          {(["Core", "Proficient", "Familiar"] as SkillLevel[]).map((level) => (
-            <div key={level} className="flex items-center gap-2">
-              <SignalBars level={level} />
-              <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-ink-faint">
-                {level}
-              </span>
-            </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {CATEGORIES.map((category) => (
+            <article key={category.number} className="panel rounded-2xl p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3 mb-5">
+                <div><p className="sheet-tag mb-2">{category.intro}</p><h3 className="text-lg font-semibold">{category.title}</h3></div>
+                <span className="font-mono text-xs accent-text">{category.number}</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => <span key={skill} className="rounded-full border border-line/20 bg-bg-panel-2/60 px-3 py-1.5 text-xs text-ink-dim">{skill}</span>)}
+              </div>
+            </article>
           ))}
         </div>
       </div>

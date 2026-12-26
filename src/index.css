@@ -4,38 +4,45 @@
 
 @layer base {
   :root {
-    /* Dark "blueprint" theme (default) */
-    --bg: 209 45% 14%;
-    --bg-panel: 208 43% 17%;
-    --bg-panel-2: 209 48% 10%;
-    --ink: 204 45% 94%;
-    --ink-dim: 205 22% 65%;
-    --ink-faint: 204 16% 44%;
-    --line: 204 25% 70%;
-    --line-strong: 204 25% 70%;
-    --accent: 8 84% 60%;
-    --accent-ink: 20 60% 6%;
+    /* Dark mode: charcoal with a restrained burgundy accent. */
+    color-scheme: dark;
+    --bg: 240 7% 7%;
+    --bg-panel: 240 6% 11%;
+    --bg-panel-2: 240 7% 15%;
+    --ink: 30 18% 94%;
+    --ink-dim: 225 9% 70%;
+    --ink-faint: 225 7% 52%;
+    --line: 225 9% 65%;
+    --line-strong: 225 9% 78%;
+    --accent: 340 58% 48%;
+    --accent-ink: 0 0% 100%;
+    --accent-soft: 340 48% 18%;
   }
 
   html[data-theme="diazo"] {
-    /* Light "diazo print" theme */
-    --bg: 202 27% 91%;
+    /* Light mode: cool paper with a clear azure accent. */
+    color-scheme: light;
+    --bg: 216 35% 96%;
     --bg-panel: 0 0% 100%;
-    --bg-panel-2: 203 22% 85%;
-    --ink: 207 55% 15%;
-    --ink-dim: 203 25% 33%;
-    --ink-faint: 202 18% 48%;
-    --line: 207 55% 15%;
-    --line-strong: 207 55% 15%;
-    --accent: 14 66% 47%;
-    --accent-ink: 20 90% 97%;
+    --bg-panel-2: 215 30% 91%;
+    --ink: 222 34% 14%;
+    --ink-dim: 218 18% 35%;
+    --ink-faint: 218 12% 49%;
+    --line: 218 22% 42%;
+    --line-strong: 218 25% 30%;
+    --accent: 211 100% 42%;
+    --accent-ink: 0 0% 100%;
+    --accent-soft: 211 85% 93%;
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  ::selection { background: hsl(var(--accent) / .22); color: hsl(var(--ink)); }
+  :focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 3px; }
+  button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   body {
     @apply bg-bg text-ink font-body antialiased;
-    transition: background-color .35s ease, color .35s ease;
+    transition: background-color .3s ease, color .3s ease;
     margin: 0;
   }
   h1, h2, h3, h4 { @apply font-display tracking-tight; margin: 0; }
@@ -54,7 +61,7 @@
 
 @layer utilities {
   .container-sheet {
-    @apply max-w-sheet mx-auto px-6 relative z-10;
+    @apply max-w-sheet mx-auto px-5 sm:px-6 relative z-10;
   }
   .eyebrow {
     @apply font-mono text-xs tracking-[0.14em] uppercase text-accent font-medium;
@@ -74,4 +81,21 @@
   }
   .reg-mark::before { @apply w-3.5 h-px top-1.5 left-0; }
   .reg-mark::after { @apply w-px h-3.5 left-1.5 top-0; }
+}
+
+@layer components {
+  .action-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent text-accent-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.08em] font-medium transition-all duration-200;
+    box-shadow: 0 1px 2px hsl(0 0% 0% / .12);
+  }
+  .action-primary:hover {
+    @apply -translate-y-0.5;
+    box-shadow: 0 7px 22px hsl(var(--accent) / .2);
+  }
+  .action-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line/30 bg-bg-panel/40 px-5 py-3 font-mono text-xs uppercase tracking-[0.08em] text-ink-dim transition-all duration-200;
+  }
+  .action-secondary:hover {
+    @apply border-accent/60 text-accent -translate-y-0.5 bg-accent/5;
+  }
 }

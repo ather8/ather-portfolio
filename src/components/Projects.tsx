@@ -17,6 +17,7 @@ type Project = {
     status: string;
     note: string;
   };
+  contributionAreas?: { title: string; detail: string }[];
 };
 
 const PROJECTS: Project[] = [
@@ -121,6 +122,34 @@ const WORK_PROJECTS: Project[] = [
     },
   },
   {
+    id: "uae",
+    tag: "MT-04",
+    date: "2026",
+    name: "Memphis Tours — Unified AI Engine",
+    summary:
+      "A shared Python engine behind the company's AI agents. Contributed to four engineering areas as part of a two-person team.",
+    situation:
+      "The company needed shared model, tool, safety, evaluation, and management capabilities to support its AI agents.",
+    task:
+      "Contribute to the model and tool integration, safety checks, evaluation workflow, and dashboard while working within the existing engine and orchestration.",
+    action:
+      "Implemented the model layer with native tool calling and an MCP tool loop; moved MCP tool servers into the engine and served them over streamable HTTP. Added masking for email addresses, phone numbers, and passport numbers, alongside price and language checks and identity checks. Built an evaluation runner with automatic graders and a side-by-side review page, and prepared 56 sales-email evaluation cases. Built a React and TypeScript dashboard with email sign-in, invitations, and user management.",
+    result:
+      "Delivered contributions across model/tool integration, safety and privacy, evaluation tooling, and the management dashboard. This is internal company work; no public demo or source code is available.",
+    contributionAreas: [
+      { title: "Model Layer & MCP Integration", detail: "Implemented native tool calling and an MCP tool loop; integrated MCP tool servers into the engine and served them over streamable HTTP." },
+      { title: "Safety & Privacy", detail: "Added masking for email addresses, phone numbers, and passport numbers, plus price and language checks and identity checks." },
+      { title: "Evaluation Infrastructure", detail: "Built an evaluation runner with automatic graders and a side-by-side review page, and prepared 56 sales-email evaluation cases." },
+      { title: "React & TypeScript Dashboard", detail: "Built a dashboard with email sign-in, invitations, and user management." },
+    ],
+    tags: ["Python", "MCP", "Tool Calling", "Evaluation", "React", "TypeScript"],
+    work: {
+      company: "Memphis Tours",
+      status: "Internal company work",
+      note: "Two-person engineering team · No public demo or source code.",
+    },
+  },
+  {
     id: "salesai",
     tag: "MT-03",
     date: "OCT 2026",
@@ -145,7 +174,7 @@ const WORK_PROJECTS: Project[] = [
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="relative border border-line/20 bg-bg-panel p-6 flex flex-col gap-4">
+    <article className="project-card relative rounded-xl border border-line/20 bg-bg-panel p-6 sm:p-7 flex flex-col gap-4">
       <span className="reg-mark -top-px -left-px" />
       <span className="reg-mark -top-px -right-px rotate-90" />
 
@@ -159,7 +188,7 @@ function ProjectCard({ project }: { project: Project }) {
               · {project.date}
             </span>
           </div>
-          <h3 className="text-lg font-semibold text-ink mt-1">
+          <h3 className="text-xl font-semibold text-ink mt-1 leading-snug">
             {project.name}
           </h3>
         </div>
@@ -195,12 +224,22 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </details>
 
-      <div>
-        <span className="sheet-tag block mb-1">Action</span>
-        <p className="text-[13px] text-ink-dim leading-relaxed">
-          {project.action}
-        </p>
-      </div>
+      {project.contributionAreas ? (
+        <div className="grid sm:grid-cols-2 gap-3">
+          {project.contributionAreas.map((area, index) => (
+            <div key={area.title} className="rounded-lg border border-line/15 bg-bg-panel-2/40 p-4">
+              <p className="font-mono text-[10px] tracking-[0.08em] text-accent mb-2">CONTRIBUTION / 0{index + 1}</p>
+              <h4 className="text-sm font-semibold text-ink mb-2">{area.title}</h4>
+              <p className="text-[13px] text-ink-dim leading-relaxed">{area.detail}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div>
+          <span className="sheet-tag block mb-1">Action</span>
+          <p className="text-[13px] text-ink-dim leading-relaxed">{project.action}</p>
+        </div>
+      )}
       <div>
         <span className="sheet-tag block mb-1">Result</span>
         <p className="text-[13px] text-ink-dim leading-relaxed">
@@ -231,7 +270,7 @@ function ProjectCard({ project }: { project: Project }) {
             href={project.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs tracking-[0.08em] uppercase bg-accent text-accent-ink px-4 py-3 text-center hover:opacity-90 transition-opacity min-h-[44px] flex items-center justify-center"
+            className="action-primary min-h-[44px] text-center"
           >
             Live Demo
           </a>
@@ -275,7 +314,7 @@ export default function Projects() {
         <GroupHeading
           tag="A"
           title="AI Specialist internship — Memphis Tours"
-          blurb="Work from my current internship at Memphis Tours, where I've been an AI Specialist intern since 1 October 2026. These are internal company systems, so there are no public demos or code links."
+          blurb="Work from my current internship at Memphis Tours, where I've been an AI Specialist intern since 1 October 2026. These are internal company systems. Contributions are identified individually; no public demos or source code are available."
         />
         <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {WORK_PROJECTS.map((p) => (

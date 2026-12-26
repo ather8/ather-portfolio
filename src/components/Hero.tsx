@@ -36,7 +36,7 @@ export default function Hero() {
           <div className="flex flex-wrap gap-3">
             <a
               href="#projects"
-              className="font-mono text-xs tracking-[0.1em] uppercase bg-accent text-accent-ink px-5 py-3 hover:opacity-90 transition-opacity"
+              className="action-primary"
             >
               View Projects
             </a>
@@ -44,13 +44,13 @@ export default function Hero() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs tracking-[0.1em] uppercase border border-line/30 text-ink-dim px-5 py-3 hover:text-ink hover:border-line/50 transition-colors"
+              className="action-secondary"
             >
               Résumé
             </a>
             <a
               href="#contact"
-              className="font-mono text-xs tracking-[0.1em] uppercase border border-line/30 text-ink-dim px-5 py-3 hover:text-ink hover:border-line/50 transition-colors"
+              className="action-secondary"
             >
               Contact
             </a>
